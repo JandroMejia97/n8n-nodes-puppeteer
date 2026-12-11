@@ -32,13 +32,13 @@ RUN apk add --no-cache \
 		font-isas-misc
 
 # Tell Puppeteer to use installed Chrome instead of downloading it
-ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true \
+ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true PUPPETEER_SKIP_DOWNLOAD=true \
     PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
 # Install n8n-nodes-puppeteer in a permanent location
 RUN mkdir -p /opt/n8n-custom-nodes && \
     cd /opt/n8n-custom-nodes && \
-    npm install n8n-nodes-puppeteer && \
+    npm install n8n-nodes-puppeteer --legacy-peer-deps && \
     chown -R node:node /opt/n8n-custom-nodes
 
 # Copy our custom entrypoint
