@@ -2,6 +2,13 @@ FROM n8nio/n8n:1.123.107
 
 USER root
 
+# n8n removed apk from its image; restore it from Alpine
+COPY --from=alpine:3.23 /sbin/apk /sbin/apk
+COPY --from=alpine:3.23 /usr/lib/libapk.so.3.0.0 /usr/lib/libapk.so.3.0.0
+COPY --from=alpine:3.23 /etc/apk /etc/apk
+COPY --from=alpine:3.23 /lib/apk /lib/apk
+COPY --from=alpine:3.23 /usr/share/apk /usr/share/apk
+
 # Install Chrome dependencies and Chrome
 RUN apk add --no-cache \
     chromium \
